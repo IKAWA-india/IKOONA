@@ -1,5 +1,3 @@
 {
-  "buildCommand": "mkdir -p public && unzip -o ikoona-techverse-website.zip -d /tmp/ikoona && cp -R /tmp/ikoona/ikoona-techverse/. public/",
-  "outputDirectory": "public",
   "cleanUrls": true
 }
