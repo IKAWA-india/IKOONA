@@ -1,49 +1,13 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-menuToggle?.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(open));
-});
-nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuToggle?.setAttribute('aria-expanded', 'false');
-}));
-
-document.getElementById('year').textContent = new Date().getFullYear();
-const toggleCourses = document.getElementById('toggleCourses');
-const extraCourses = document.getElementById('extraCourses');
-toggleCourses?.addEventListener('click', () => {
-  const show = extraCourses.hidden;
-  extraCourses.hidden = !show;
-  toggleCourses.innerHTML = show ? 'Show fewer courses <span>−</span>' : 'View all 10 courses <span>＋</span>';
-});
-
-document.querySelectorAll('[data-interest]').forEach(link => link.addEventListener('click', () => {
-  const interest = document.getElementById('interest');
-  if (interest) interest.value = link.dataset.interest;
-}));
-
-const form = document.getElementById('enquiryForm');
-form?.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const fields = [
-    `Enquiry: ${data.get('interest')}`,
-    `Name: ${data.get('name')}`,
-    `Phone: ${data.get('phone')}`,
-    `Email: ${data.get('email') || 'Not provided'}`,
-    `Message: ${data.get('message') || 'Not provided'}`
-  ];
-  const message = `Hello IKOONA TechVerse,\n\n${fields.join('\n')}`;
-  document.getElementById('sendWhatsApp').href = `https://wa.me/918796912164?text=${encodeURIComponent(message)}`;
-  document.getElementById('sendEmail').href = `mailto:info@ikoona.in?subject=${encodeURIComponent('New IKOONA Website Enquiry - ' + data.get('interest'))}&body=${encodeURIComponent(message)}`;
-  document.getElementById('formSuccess').hidden = false;
-  document.getElementById('formActions').hidden = false;
-  document.getElementById('formSuccess').scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-
-// Load the visual and interaction enhancement layer after the base site script.
-const enhancementScript = document.createElement('script');
-enhancementScript.src = 'enhancements.js';
-document.body.appendChild(enhancementScript);
+const menuToggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');
+menuToggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuToggle?.setAttribute('aria-expanded','false');}));
+document.querySelectorAll('a[data-interest]').forEach(a=>a.addEventListener('click',()=>{const field=document.getElementById('interest');if(field)field.value=a.dataset.interest;}));
+const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+const revealEls=document.querySelectorAll('.path-card,.section-head,.university-copy,.university-visual,.academic-grid article,.journey-step,.skills-image,.category-list article,.corporate-services article,.why-grid article,.timeline>div,.faq-group,.lead-form');
+revealEls.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*65+'ms';});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.1});revealEls.forEach(el=>io.observe(el));}else revealEls.forEach(el=>el.classList.add('visible'));
+const steps=[...document.querySelectorAll('.journey-step')];steps.forEach((step,i)=>{step.addEventListener('click',()=>{steps.forEach(s=>s.classList.remove('active'));step.classList.add('active');});step.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();step.click();}});});
+document.querySelectorAll('.finder-options button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.finder-options button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');const route=btn.dataset.route;const target=route==='university'?'#university-enquiry':route==='upskill'?'#upskill':'#corporate-enquiry';const result=document.querySelector('.finder-result');if(result)result.textContent=route==='university'?'University counselling selected. Continue to the university enquiry.':route==='upskill'?'Upskill courses selected. Explore learning areas and enquire.':'Corporate training selected. Continue to the corporate enquiry.';document.querySelector(target)?.scrollIntoView({behavior:'smooth',block:'start'});if(route==='upskill'){const interest=document.getElementById('interest');if(interest)interest.value='Upskill Courses';}}));
+function connectEnquiry(formId,successId,waId,emailId){const form=document.getElementById(formId);if(!form)return;form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const lines=[...d.entries()].map(([k,v])=>k.replace(/([A-Z])/g,' $1').replace(/^./,s=>s.toUpperCase())+': '+(v||'Not provided'));const msg='Hello IKOONA TechVerse,\n\nNew website enquiry\n'+lines.join('\n');const wa=document.getElementById(waId);const mail=document.getElementById(emailId);if(wa)wa.href='https://wa.me/918796912164?text='+encodeURIComponent(msg);if(mail)mail.href='mailto:info@ikoona.in?subject='+encodeURIComponent('IKOONA Website Enquiry')+'&body='+encodeURIComponent(msg);const success=document.getElementById(successId);if(success){success.hidden=false;success.scrollIntoView({behavior:'smooth',block:'nearest'});}});}
+connectEnquiry('leadForm','formResult','whatsappSend','emailSend');
+document.querySelectorAll('.faq-group details').forEach(detail=>detail.addEventListener('toggle',()=>{if(detail.open){const group=detail.closest('.faq-group');group?.querySelectorAll('details').forEach(other=>{if(other!==detail)other.open=false;});}}));
