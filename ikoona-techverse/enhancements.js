@@ -1,3 +1,4 @@
+const visualStyles = document.createElement('link'); visualStyles.rel = 'stylesheet'; visualStyles.href = 'enhancements.css'; document.head.appendChild(visualStyles);
 // Progressive interaction layer for IKOONA TechVerse
 (() => {
   const revealTargets = document.querySelectorAll('.section-heading,.path-card,.university-copy,.university-panel,.course-card,.training-column,.approach-grid>div,.contact-copy,.enquiry-form');
